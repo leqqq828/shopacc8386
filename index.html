@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPACC89 - Shop Bán Acc Game Tự Động 24/7</title>
+    <!-- Dùng Tailwind CSS để tạo giao diện xịn như Shopacc89 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0b0f19; color: #f3f4f6; }
+    </style>
+</head>
+<body class="min-h-screen font-sans flex flex-col justify-between">
+
+    <!-- 1. BAR THÔNG BÁO CHẠY TỰ ĐỘNG -->
+    <div class="bg-amber-500 text-slate-950 font-bold text-xs py-1.5 px-4 text-center tracking-wide uppercase">
+        🔥 MUA ACC TỰ ĐỘNG - NẠP TIỀN AUTO BANking / MOMO TRONG 3 GIÂY!
+    </div>
+
+    <!-- 2. THANH HEADER STYLING SHOPACC89 -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <!-- Logo Shop -->
+            <a href="#" class="text-2xl font-black text-amber-400 tracking-wider">
+                SHOPACC<span class="text-white">89</span>
+            </a>
+
+            <!-- Khung Đăng Nhập (Khi CHƯA ĐĂNG NHẬP) -->
+            <div id="box-guest" class="flex gap-2">
+                <input id="input-user" type="text" placeholder="Nhập tên tài khoản..." 
+                       class="bg-slate-950 border border-slate-700 text-xs px-3 py-1.5 rounded text-white focus:outline-none focus:border-amber-400">
+                <button onclick="login()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-1.5 rounded text-xs transition">
+                    Đăng Nhập
+                </button>
+            </div>
+
+            <!-- Khung Thông Tin (Khi ĐÃ ĐĂNG NHẬP) -->
+            <div id="box-user" class="hidden flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-xs text-slate-400">Tài khoản: <b id="text-username" class="text-amber-400">---</b></div>
+                    <div class="text-xs">Số dư: <b id="text-balance" class="text-emerald-400">0</b> VNĐ</div>
+                </div>
+                <button onclick="depositMoney()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-2.5 py-1 rounded">
+                    + Nạp Tiền
+                </button>
+                <button onclick="logout()" class="bg-red-500/20 text-red-400 border border-red-500/30 text-xs px-2.5 py-1 rounded hover:bg-red-500 hover:text-white transition">
+                    Thoát
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-8 w-full">
+
+        <!-- 3. BANNER KHUYẾN MÃI -->
+        <div class="bg-gradient-to-r from-amber-600 to-amber-800 p-6 rounded-2xl text-slate-950 shadow-xl flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-black uppercase text-white">Shop Bán Acc Game Uy Tín #1</h1>
+                <p class="text-slate-200 text-sm mt-1">Hệ thống bán acc Liên Quân, Free Fire, Roblox tự động 100%.</p>
+            </div>
+            <button onclick="alert('Vui lòng Đăng Nhập -> Bấm nút Nạp Tiền trên góc màn hình!')" 
+                    class="bg-slate-950 hover:bg-slate-900 text-amber-400 font-extrabold px-6 py-3 rounded-xl text-sm shadow-lg border border-amber-400/30">
+                NẠP TIỀN NGAY
+            </button>
+        </div>
+
+        <!-- 4. DANH MỤC GAME (CATEGORIES) -->
+        <section>
+            <h2 class="text-base font-bold mb-4 border-l-4 border-amber-400 pl-3 uppercase text-amber-400 tracking-wide">
+                Danh Mục Game
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-center hover:border-amber-400 transition cursor-pointer">
+                    <div class="bg-amber-500/10 text-amber-400 font-bold text-xs py-1 rounded mb-2">LIÊN QUÂN</div>
+                    <p class="text-xs text-slate-400">Còn lại: <b class="text-white">12 Acc</b></p>
+                </div>
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-center hover:border-amber-400 transition cursor-pointer">
+                    <div class="bg-amber-500/10 text-amber-400 font-bold text-xs py-1 rounded mb-2">FREE FIRE</div>
+                    <p class="text-xs text-slate-400">Còn lại: <b class="text-white">8 Acc</b></p>
+                </div>
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-center hover:border-amber-400 transition cursor-pointer">
+                    <div class="bg-amber-500/10 text-amber-400 font-bold text-xs py-1 rounded mb-2">ROBLOX</div>
+                    <p class="text-xs text-slate-400">Còn lại: <b class="text-white">25 Acc</b></p>
+                </div>
+                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-center hover:border-amber-400 transition cursor-pointer">
+                    <div class="bg-amber-500/10 text-amber-400 font-bold text-xs py-1 rounded mb-2">GENSHIN IMPACT</div>
+                    <p class="text-xs text-slate-400">Còn lại: <b class="text-white">5 Acc</b></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. KHO ACC ĐANG BÁN (PRODUCT GRID) -->
+        <section>
+            <h2 class="text-base font-bold mb-4 border-l-4 border-amber-400 pl-3 uppercase text-amber-400 tracking-wide">
+                Tài Khoản Mới Đăng
+            </h2>
+            <div id="grid-accounts" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Javascript sẽ tự động thêm danh sách acc vào đây -->
+            </div>
+        </section>
+
+        <!-- 6. TỦ ĐỒ CỦA TÔI (NƠI XEM USER/PASS TẤT CẢ ACC ĐÃ MUA) -->
+        <section class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+            <h2 class="text-base font-bold border-l-4 border-emerald-400 pl-3 uppercase text-emerald-400 tracking-wide">
+                🎒 Tủ Đồ Của Tôi (Lịch Sử Mua Acc)
+            </h2>
+            <div id="container-inventory" class="space-y-3">
+                <p class="text-slate-500 italic text-xs">Vui lòng đăng nhập để xem các tài khoản đã mua...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-500 mt-10">
+        © 2026 SHOPACC89 CLONE - HỆ THỐNG MUA BÁN ACC GAME AUTO
+    </footer>
+
+    <!-- 7. CHƯƠNG TRÌNH XỬ LÝ LOGIC (JAVASCRIPT) -->
+    <script>
+        // Database Kho Acc Game
+        let listAccounts = [
+            { id: 8901, game: 'LIÊN QUÂN', title: 'Acc Liên Quân VIP - 100 Tướng - Rank Cao Thủ', price: 50000, user: 'garena_lq_8901', pass: 'MatKhauLq123', isSold: false },
+            { id: 8902, game: 'FREE FIRE', title: 'Acc FF Quỷ Dạ Xoa + M1014 Long Tộc Lv7', price: 100000, user: 'freefire_ff_8902', pass: 'MatKhauFf456', isSold: false },
+            { id: 8903, game: 'ROBLOX', title: 'Acc Roblox Blox Fruit Max Level + Dark Blade', price: 30000, user: 'roblox_rb_8903', pass: 'MatKhauRb789', isSold: false }
+        ];
+
+        let currentUser = null;
+
+        // --- ĐĂNG NHẬP ---
+        function login() {
+            const inputName = document.getElementById('input-user').value.trim();
+            if (!inputName) return alert('Vui lòng nhập tên tài khoản!');
+
+            currentUser = inputName;
+
+            // Nếu người dùng mới -> Tự tạo ví cho 200.000đ làm vốn thử nghiệm
+            if (!localStorage.getItem(`balance_${currentUser}`)) {
+                localStorage.setItem(`balance_${currentUser}`, '200000');
+                localStorage.setItem(`my_accs_${currentUser}`, JSON.stringify([]));
+            }
+
+            renderAll();
+        }
+
+        // --- ĐĂNG XUẤT ---
+        function logout() {
+            currentUser = null;
+            renderAll();
+        }
+
+        // --- HÀM NẠP TIỀN GIẢ LẬP ---
+        function depositMoney() {
+            if (!currentUser) return;
+            let currentBal = Number(localStorage.getItem(`balance_${currentUser}`));
+            currentBal += 50000; // Cộng thêm 50k mỗi lần bấm
+            localStorage.setItem(`balance_${currentUser}`, currentBal);
+            alert('🎉 Nạp thành công +50.000 VNĐ vào tài khoản!');
+            renderAll();
+        }
+
+        // --- HIỂN THỊ DANH SÁCH ACC RA MÀN HÌNH ---
+        function renderShop() {
+            const grid = document.getElementById('grid-accounts');
+            grid.innerHTML = '';
+
+            listAccounts.forEach(acc => {
+                grid.innerHTML += `
+                    <div class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
+                        <div class="p-4 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] bg-amber-400/10 text-amber-400 font-bold px-2 py-0.5 rounded border border-amber-400/20">
+                                    ${acc.game}
+                                </span>
+                                <span class="text-xs text-slate-500 font-mono">MS: #${acc.id}</span>
+                            </div>
+                            <h3 class="font-bold text-sm leading-snug text-white line-clamp-2">${acc.title}</h3>
+                            <div class="text-lg font-black text-amber-400">${acc.price.toLocaleString()} VNĐ</div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button onclick="buyAcc(${acc.id})" 
+                                    class="w-full font-bold py-2 px-4 rounded-lg text-xs transition ${acc.isSold ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-amber-500 hover:bg-amber-600 text-slate-950'}"
+                                    ${acc.isSold ? 'disabled' : ''}>
+                                ${acc.isSold ? 'ĐÃ BÁN' : 'MUA NGAY TỰ ĐỘNG'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- XỬ LÝ MUA ACC ---
+        function buyAcc(accId) {
+            if (!currentUser) return alert('⚠️ Bạn phải Đăng nhập trước khi mua!');
+
+            let balance = Number(localStorage.getItem(`balance_${currentUser}`));
+            let acc = listAccounts.find(a => a.id === accId);
+
+            if (acc.isSold) return alert('Acc này đã có người mua mất rồi!');
+            if (balance < acc.price) return alert('❌ Số dư tài khoản không đủ! Bấm Nạp Tiền ở trên góc phải.');
+
+            // 1. Trừ tiền người dùng
+            balance -= acc.price;
+            localStorage.setItem(`balance_${currentUser}`, balance);
+
+            // 2. Đánh dấu acc đã bán
+            acc.isSold = true;
+
+            // 3. Thêm tài khoản + mật khẩu vào Tủ đồ riêng của người dùng này
+            let myAccs = JSON.parse(localStorage.getItem(`my_accs_${currentUser}`));
+            myAccs.push({
+                id: acc.id,
+                game: acc.game,
+                title: acc.title,
+                user: acc.user,
+                pass: acc.pass,
+                time: new Date().toLocaleString('vi-VN')
+            });
+            localStorage.setItem(`my_accs_${currentUser}`, JSON.stringify(myAccs));
+
+            alert(`🎉 MUA ACC THÀNH CÔNG MS #${acc.id}!\nTài Khoản: ${acc.user}\nMật Khẩu: ${acc.pass}\n\n(Acc đã được lưu lại trong Tủ Đồ phía dưới)`);
+            renderAll();
+        }
+
+        // --- HIỂN THỊ TỦ ĐỒ (TÀI KHOẢN + MẬT KHẨU ĐÃ MUA) ---
+        function renderInventory() {
+            const container = document.getElementById('container-inventory');
+
+            if (!currentUser) {
+                container.innerHTML = `<p class="text-slate-500 italic text-xs">Vui lòng đăng nhập để xem danh sách tài khoản đã mua...</p>`;
+                return;
+            }
+
+            let myAccs = JSON.parse(localStorage.getItem(`my_accs_${currentUser}`)) || [];
+
+            if (myAccs.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 italic text-xs">Tủ đồ trống. Bạn chưa mua acc nào!</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            myAccs.forEach(item => {
+                container.innerHTML += `
+                    <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800/80 flex flex-col md:flex-row justify-between items-start md:items-center gap-2 text-xs">
+                        <div>
+                            <div class="font-bold text-amber-400 mb-1">MS: #${item.id} - ${item.title}</div>
+                            <div class="font-mono bg-slate-900 px-3 py-1.5 rounded border border-slate-800 text-slate-200">
+                                Tài Khoản: <b class="text-emerald-400 select-all">${item.user}</b> | Mật Khẩu: <b class="text-emerald-400 select-all">${item.pass}</b>
+                            </div>
+                        </div>
+                        <div class="text-slate-500 text-[10px] font-mono">${item.time}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- CẬP NHẬT TOÀN BỘ GIAO DIỆN ---
+        function renderAll() {
+            const boxGuest = document.getElementById('box-guest');
+            const boxUser = document.getElementById('box-user');
+
+            if (currentUser) {
+                boxGuest.classList.add('hidden');
+                boxUser.classList.remove('hidden');
+                document.getElementById('text-username').innerText = currentUser;
+                document.getElementById('text-balance').innerText = Number(localStorage.getItem(`balance_${currentUser}`)).toLocaleString();
+            } else {
+                boxGuest.classList.remove('hidden');
+                boxUser.classList.add('hidden');
+            }
+
+            renderShop();
+            renderInventory();
+        }
+
+        // Chạy khởi tạo lần đầu
+        renderAll();
+    </script>
+
+</body>
+</html>
