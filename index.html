@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPACC89.COM - Shop Nick Game Uy Tín Giá Rẻ</title>
+    <style>
+        :root {
+            --primary: #e50914;
+            --primary-hover: #b80710;
+            --bg-main: #0b0e14;
+            --bg-card: #151a23;
+            --bg-header: #111620;
+            --text-main: #ffffff;
+            --text-sub: #9ea8b6;
+            --gold: #ffb400;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            padding-bottom: 50px;
+        }
+
+        /* Notice Topbar */
+        .top-notice {
+            background: linear-gradient(90deg, #b80710, #e50914);
+            color: #fff;
+            font-size: 0.8rem;
+            padding: 6px 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--bg-header);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-dark { background: #222936; color: #fff; }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* Banner & Thống kê */
+        .hero-banner {
+            background: linear-gradient(135deg, #182030, #0d121c);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #232d3f;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        /* Bộ Lọc Tìm Kiếm */
+        .filter-box {
+            background: var(--bg-card);
+            border: 1px solid #232d3f;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .filter-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .filter-control {
+            background: #0b0e14;
+            border: 1px solid #2a3547;
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            width: 100%;
+            outline: none;
+        }
+
+        /* Section Headings */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* Products / Category Grid */
+        .acc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .acc-card {
+            background: var(--bg-card);
+            border: 1px solid #232d3f;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .acc-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            z-index: 2;
+        }
+
+        .acc-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .acc-body {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .acc-code {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .acc-info-list {
+            list-style: none;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .acc-info-list li {
+            border-bottom: 1px dashed #232d3f;
+            padding: 2px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .acc-price {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #4ade80;
+            margin-top: 5px;
+        }
+
+        .acc-price-old {
+            font-size: 0.75rem;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        .btn-buy {
+            background: var(--primary);
+            color: #fff;
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: none;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-buy:hover { background: var(--primary-hover); }
+
+        @media (max-width: 600px) {
+            .acc-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .acc-img { height: 110px; }
+            .filter-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Top Bar -->
+    <div class="top-notice">
+        📢 THÔNG BÁO: HỆ THỐNG NẠP THẺ & ATM TỰ ĐỘNG 24/7 - CHIẾT KHẤU CAO NHẤT THỊ TRƯỜNG!
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">SHOPACC<span>89</span>.COM</a>
+            <div class="nav-btns">
+                <a href="#" class="btn btn-gold">Nạp Tiền</a>
+                <a href="#" class="btn btn-primary">Đăng Nhập</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="hero-banner">
+            <div class="hero-title">SHOP TÀI KHOẢN GAME CHÍNH THỨC - TỰ ĐỘNG 100%</div>
+            <p class="hero-desc">Chuyên cung cấp nick Liên Quân, Free Fire, Roblox, Genshin uy tín. Giao dịch hoàn toàn tự động, nhận tài khoản ngay sau khi thanh toán.</p>
+        </div>
+
+        <!-- Filter / Tìm Kiếm -->
+        <div class="filter-box">
+            <div class="filter-title">🔍 BỘ LỌC TÌM KIẾM TÀI KHOẢN</div>
+            <div class="filter-grid">
+                <select class="filter-control">
+                    <option value="">-- Chọn Game --</option>
+                    <option value="lq">Liên Quân Mobile</option>
+                    <option value="ff">Free Fire</option>
+                    <option value="rb">Roblox / Blox Fruit</option>
+                </select>
+                <select class="filter-control">
+                    <option value="">-- Mức Giá --</option>
+                    <option value="1">Dưới 100k</option>
+                    <option value="2">100k - 500k</option>
+                    <option value="3">Trên 500k</option>
+                </select>
+                <select class="filter-control">
+                    <option value="">-- Sắp Xếp --</option>
+                    <option value="asc">Giá thấp đến cao</option>
+                    <option value="desc">Giá cao đến thấp</option>
+                </select>
+                <button class="btn btn-primary" style="width: 100%;">TÌM KIẾM</button>
+            </div>
+        </div>
+
+        <!-- Section: DANH SÁCH ACC LIÊN QUÂN -->
+        <div class="section-header">
+            <div class="section-title">NICK LIÊN QUÂN MỚI NHẤT</div>
+        </div>
+
+        <div class="acc-grid">
+            <!-- Product Card 1 -->
+            <div class="acc-card">
+                <span class="acc-tag">GIẢM 20%</span>
+                <img src="https://picsum.photos/300/180?random=1" class="acc-img" alt="Acc Liên Quân">
+                <div class="acc-body">
+                    <div class="acc-code">MÃ SỐ: #LQM-889</div>
+                    <ul class="acc-info-list">
+                        <li><span>Tướng:</span> <strong>95</strong></li>
+                        <li><span>Trang phục:</span> <strong>120 Skins</strong></li>
+                        <li><span>Rank:</span> <strong>Cao Thủ</strong></li>
+                    </ul>
+                    <div>
+                        <div class="acc-price">250.000đ <span class="acc-price-old">310.000đ</span></div>
+                        <button class="btn-buy" onclick="alert('Bấm mua Acc #LQM-889')">MUA NGAY</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="acc-card">
+                <span class="acc-tag">HOT</span>
+                <img src="https://picsum.photos/300/180?random=2" class="acc-img" alt="Acc Liên Quân">
+                <div class="acc-body">
+                    <div class="acc-code">MÃ SỐ: #LQM-992</div>
+                    <ul class="acc-info-list">
+                        <li><span>Tướng:</span> <strong>Full Tướng</strong></li>
+                        <li><span>Trang phục:</span> <strong>210 Skins</strong></li>
+                        <li><span>Rank:</span> <strong>Thách Đấu</strong></li>
+                    </ul>
+                    <div>
+                        <div class="acc-price">1.200.000đ <span class="acc-price-old">1.500.000đ</span></div>
+                        <button class="btn-buy" onclick="alert('Bấm mua Acc #LQM-992')">MUA NGAY</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="acc-card">
+                <img src="https://picsum.photos/300/180?random=3" class="acc-img" alt="Acc Free Fire">
+                <div class="acc-body">
+                    <div class="acc-code">MÃ SỐ: #FF-301</div>
+                    <ul class="acc-info-list">
+                        <li><span>Đăng nhập:</span> <strong>Facebook</strong></li>
+                        <li><span>Vũ khí VIP:</span> <strong>MP40 Mãng Xà</strong></li>
+                        <li><span>Rank:</span> <strong>Huyền Thoại</strong></li>
+                    </ul>
+                    <div>
+                        <div class="acc-price">450.000đ</div>
+                        <button class="btn-buy" onclick="alert('Bấm mua Acc #FF-301')">MUA NGAY</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="acc-card">
+                <span class="acc-tag">GIÁ RẺ</span>
+                <img src="https://picsum.photos/300/180?random=4" class="acc-img" alt="Acc Roblox">
+                <div class="acc-body">
+                    <div class="acc-code">MÃ SỐ: #RB-505</div>
+                    <ul class="acc-info-list">
+                        <li><span>Game:</span> <strong>Blox Fruit</strong></li>
+                        <li><span>Level:</span> <strong>Max Lv (2550)</strong></li>
+                        <li><span>Trái vĩnh viễn:</span> <strong>Dough, T-Rex</strong></li>
+                    </ul>
+                    <div>
+                        <div class="acc-price">180.000đ</div>
+                        <button class="btn-buy" onclick="alert('Bấm mua Acc #RB-505')">MUA NGAY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
