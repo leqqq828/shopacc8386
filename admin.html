@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN - SHOPACC89.COM</title>
+    <style>
+        :root {
+            --primary: #e50914;
+            --bg-dark: #0b0e14;
+            --bg-card: #151a23;
+            --border: #232d3f;
+            --text-sub: #9ea8b6;
+            --gold: #ffb400;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside {
+            width: 220px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
+        }
+
+        .brand {
+            padding: 18px 15px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .menu {
+            list-style: none;
+            padding-top: 10px;
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item.active, .menu-item:hover {
+            background: #1b222e;
+            color: #fff;
+            border-left-color: var(--primary);
+        }
+
+        main {
+            margin-left: 220px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+        }
+
+        .form-group input, .form-group select {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th { color: var(--text-sub); background: var(--bg-dark); }
+
+        .btn-del {
+            color: #ef4444;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            aside { width: 50px; }
+            .brand, .menu-item span { display: none; }
+            main { margin-left: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="brand">ADMIN 89</div>
+        <ul class="menu">
+            <li class="menu-item active">📊 <span>Tổng Quan</span></li>
+            <li class="menu-item">➕ <span>Đăng Acc Mới</span></li>
+            <li class="menu-item">📦 <span>Kho Tài Khoản</span></li>
+        </ul>
+    </aside>
+
+    <main>
+        <header>
+            <h3>Quản Lý ShopAcc89</h3>
+            <span style="font-size:0.8rem; color:var(--gold);">Xin chào, Admin</span>
+        </header>
+
+        <div class="card">
+            <div class="card-title">➕ ĐĂNG BÁN NICK MỚI</div>
+            <form id="addForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Mã Acc</label>
+                        <input type="text" id="accId" placeholder="LQM-100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Loại Game</label>
+                        <select id="accGame">
+                            <option value="Liên Quân">Liên Quân Mobile</option>
+                            <option value="Free Fire">Free Fire</option>
+                            <option value="Roblox">Roblox</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Giá Bán (đ)</label>
+                        <input type="number" id="accPrice" placeholder="200000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Thông Tin Nổi Bật</label>
+                        <input type="text" id="accInfo" placeholder="90 Tướng, Rank Cao Thủ" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add">ĐĂNG BÁN NGAY</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 KHO ACC ĐANG BÁN</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã Acc</th>
+                        <th>Game</th>
+                        <th>Thông Tin</th>
+                        <th>Giá</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="listBody">
+                    <tr>
+                        <td>#LQM-889</td>
+                        <td>Liên Quân</td>
+                        <td>95 Tướng, 120 Skins</td>
+                        <td>250.000đ</td>
+                        <td><button class="btn-del" onclick="this.closest('tr').remove()">Xóa</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('addForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('accId').value;
+            const game = document.getElementById('accGame').value;
+            const price = parseInt(document.getElementById('accPrice').value).toLocaleString('vi-VN') + 'đ';
+            const info = document.getElementById('accInfo').value;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>#${id}</td>
+                <td>${game}</td>
+                <td>${info}</td>
+                <td>${price}</td>
+                <td><button class="btn-del" onclick="this.closest('tr').remove()">Xóa</button></td>
+            `;
+            document.getElementById('listBody').prepend(tr);
+            this.reset();
+            alert('Đã thêm Acc thành công!');
+        });
+    </script>
+</body>
+</html>
